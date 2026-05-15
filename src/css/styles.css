@@ -16,3 +16,214 @@
 @import url('./badges.css');
 @import url('./back-link.css');
 @import url('./footer.css');
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #ffffff;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Центрирует по горизонтали */
+  justify-content: center;
+  /* Центрирует по вертикали */
+  min-height: 80vh;
+  /* Задает высоту, чтобы было пространство для центрирования */
+}
+
+/* Контейнер для инпута и кнопки, чтобы они тоже были по центру */
+.input-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* Сам таймер тоже выравниваем по центру */
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Контейнер для полей ввода и кнопки */
+#datetime-picker {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  padding: 8px 16px;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  width: 272px;
+  height: 40px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#datetime-picker:hover {
+  border-color: #000000;
+}
+
+#datetime-picker:focus {
+  border-color: #4e75ff;
+}
+
+/* Кнопка Start */
+button[data-start] {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  background-color: #4e75ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  height: 40px;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button[data-start]:hover:not(:disabled) {
+  background-color: #6c8cff;
+}
+
+/* Стили для заблокированной кнопки */
+button[data-start]:disabled {
+  background-color: #cfcfcf;
+  color: #989898;
+  cursor: not-allowed;
+}
+
+/* Контейнер самого таймера */
+.timer {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Каждая отдельная колонка (Days, Hours и т.д.) */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+/* Крупные цифры времени */
+.value {
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #2e2f42;
+}
+
+/* Маленькие подписи снизу */
+.label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  line-height: 1.33;
+  font-weight: 400;
+  color: #2e2f42;
+  text-transform: uppercase;
+  /* Делает текст заглавными буквами */
+  margin-top: 4px;
+}
+/* Добавляем отступ для кнопки возврата */
+.back-link {
+  margin-bottom: 40px;
+  /* Отодвигает инпут и таймер вниз на 40 пикселей */
+  text-decoration: none;
+  color: #2e2f42;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+}
+
+
+/* Контейнер для формы Snackbar */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 360px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Поле ввода задержки */
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  color: #2e2f42;
+}
+
+.form input[type="number"] {
+  width: 100%;
+  height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form input[type="number"]:hover {
+  border-color: #000000;
+}
+
+.form input[type="number"]:focus {
+  border-color: #4e75ff;
+}
+
+/* Рамка выбора состояния (fieldset) */
+.form fieldset {
+  border: 1px solid #808080;
+  border-radius: 4px;
+  padding: 16px;
+  display: flex;
+  gap: 24px;
+}
+
+.form legend {
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #2e2f42;
+  padding: 0 8px;
+}
+
+/* Радиокнопки внутри fieldset */
+.form fieldset label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Кнопка создания уведомления */
+.form button[type="submit"] {
+  width: 100%;
+  height: 40px;
+  background-color: #4e75ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form button[type="submit"]:hover {
+  background-color: #6c8cff;
+}
